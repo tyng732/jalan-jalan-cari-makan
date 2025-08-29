@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Food Maps - Jalan-Jalan Cari Makan</title>
+    
+<!-- Bootstrap CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Font Awesome for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Import Crimson Pro for headings and brand -->
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Import Inter for body and navigation text -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link href="css/maps_style.css" rel="stylesheet"/></head>
+
+<body>
+      <div id="notification-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999;"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container-fluid d-flex justify-content-between align-items-center">
+        <!-- Brand -->
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img src="images/Logo Round 2.png" alt="Jalan-Jalan Cari Makan" 
+               style="height:50px; border-radius:50%; margin-right:10px">
+          <span class="fw-bold">Jalan-Jalan Cari Makan</span>
+        </a>
+
+     <!-- Toggler + Nav -->
+    <button class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav text-nowrap">
+
+    <!-- Nav links -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav text-nowrap">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="featured.html"><i class="fas fa-fire"></i> Trending</a></li>
+        <li class="nav-item"><a class="nav-link" href="foodlist.html"><i class="fas fa-list"></i> Food Lists</a></li>
+        <li class="nav-item"><a class="nav-link" href="review.html"><i class="fas fa-star"></i> Reviews</a></li>
+        <li class="nav-item"><a class="nav-link active" href="maps.html"><i class="fas fa-map-marker-alt"></i> Food Maps</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="submit.html"><i class="fas fa-plus-circle"></i>Submit Recommendations</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content" id="hero-section">
+        <h1 class="hero-title">Discover Food Locations</h1>
+        <p class="hero-subtitle">Navigate Through Malaysia's Best Street Food Destinations</p>
+      </div>
+      <a class="scroll-indicator" id="scrollIndicator" aria-label="Scroll to content">
+        <i class="fas fa-chevron-down" style="color:white; font-size:2rem;"></i>
+      </a>
+    </section>
+
+    
+    <!-- Interactive Map Section -->
+    <section class="map-container" id="mapSection">
+        <div class="container">
+            <h2 class="text-center mb-4">Let's Explore Our Beautiful Country - Malaysia</h2>
+            <div class="map-wrapper">
+                <iframe 
+                    class="map-iframe"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255281.19034292848!2d101.55851635820313!3d3.1516964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc362abd08e7d3%3A0x232e1ff540d86c99!2sKuala%20Lumpur%2C%20Federal%20Territory%20of%20Kuala%20Lumpur%2C%20Malaysia!5e0!3m2!1sen!2smy!4v1692000000000!5m2!1sen!2smy"
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <div class="text-center mt-3">
+                <small class="text-muted">Click and drag to explore different areas. Zoom in for detailed locations.</small>
+            </div>
+        </div>
+    </section>
+
+<section class="search-section py-4 text-center" id="py-4">
+  <div class="container">
+    <h2 class="mb-4" id="what">What's On Your Mind Today?</h2>
+    <div class="search-bar">
+      <!-- Search Input -->
+      <input id="searchBar" type="text" placeholder="Search for food...">
+
+      <!-- Search Button -->
+      <button id="searchBtn" class="search-btn">
+        <i class="fas fa-search"></i>
+      </button>
+
+      <!-- Price Dropdown -->
+      <select id="priceFilter">
+        <option value="">All Price Levels</option>
+        <option value="budget">Budget</option>
+        <option value="mid">Mid-Range</option>
+        <option value="premium">Premium</option>
+      </select>
+    </div>
+
+    <!-- Region Buttons Below -->
+<div class="region-filters mt-4">
+  <button class="filter-btn btn btn-outline-primary" region="">All Regions</button>
+  <button class="filter-btn btn btn-outline-primary" region="Kuala Lumpur">Kuala Lumpur</button>
+  <button class="filter-btn btn btn-outline-primary" region="Selangor">Selangor</button>
+  <button class="filter-btn btn btn-outline-primary" region="Penang">Penang</button>
+  <button class="filter-btn btn btn-outline-primary" region="Johor">Johor</button>
+  <button class="filter-btn btn btn-outline-primary" region="Melaka">Melaka</button>
+</div>
+
+<div id="weatherInfo" class="mt-3 text-center text-primary fw-bold"></div>
+
+  </div>
+
+</section>
+
+
+<!-- Food Timeline Section -->
+
+<section class="food-timeline py-5" id="foodtimeline">
+  <div class="container">
+    <h2 class="text-center mb-5">Hmm... Who Sells the Following Street Food the Best?</h2>
+    <div class="timeline" id="timeline">
+      <!-- Items will be generated by JavaScript -->
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Food Details Modal -->
+<div class="modal fade" id="foodModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="foodTitle">Food Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="foodCarousel" class="carousel slide mb-3">
+          <div class="carousel-inner" id="foodImages">
+            <!-- JS will insert images -->
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#foodCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#foodCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+        <p id="foodDescription"></p>
+        <div id="foodReviews"></div>
+        <a href="#" id="foodDirections" target="_blank" class="btn btn-primary mt-2">
+          <i class="fas fa-map-marked-alt"></i> Get Directions
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Food Journey Section -->
+<section class="food-journey py-5">
+  <div class="container text-center">
+    <h2>Your Food Journey</h2> 
+    <p>Track what you’ve tasted and earn achievements!</p>
+    <div class="progress my-4" style="height: 30px;">
+      <div class="progress-bar bg-success" id="foodProgress" style="width: 0%;">0% Explored</div>
+    </div>
+<div class="achievement-badges d-flex justify-content-center flex-wrap gap-3 mt-3">
+  <span id="badge-food-lover" class="badge bg-secondary">
+    <i class="fas fa-medal"></i> Food Lover
+  </span>
+  <span id="badge-food-explorer" class="badge bg-secondary">
+    <i class="fas fa-trophy"></i> Food Explorer
+  </span>
+  <span id="badge-regional-master" class="badge bg-secondary">
+    <i class="fas fa-map"></i> Regional Master
+  </span>
+</div>
+
+  </div>
+</section>
+
+
+ 
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+<div class="footer-content">
+<div class="footer-brand">
+<div class="footer-logo">
+  <img src="images/Logo Round 2.png" alt="Jalan-Jalan Cari Makan" style="height:50px; border-radius:50%; vertical-align:middle;">
+  Jalan-Jalan Cari Makan
+</div>
+<p class="footer-description">
+                        Discovering culinary treasures from streets around the world, starting with the vibrant flavours of Malaysia. Join us on a journey through authentic tastes, cultural stories, and community connections.
+                    </p>
+        <a href="privacy.html" target="_blank">Privacy Policy</a>
+</div>
+<div class="quick-links">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="index.html"><i class="fas fa-home"></i>   Home</a></li>
+<li><a href="featured.html"><i class="fas fa-fire"></i>   Trending</a></li>
+<li><a href="foodlist.html"><i class="fas fa-list">  </i>   Food Lists</a></li>
+<li><a href="review.html"><i class="fas fa-star"></i>   Reviews</a></li>
+<li><a href="maps.html"><i class="fas fa-map-marker-alt"></i>   Food Maps</a></li>
+<li><a href="about.html"><i class="fas fa-info-circle"></i>   About us</a></li>
+<li><a href="submit.html"><i class="fas fa-plus-circle"></i>   Submit Recommendation</a></li>
+</ul>
+</div>
+<div class="social-links">
+<h4>Connect With Us</h4>
+<div class="social-icons">
+<a class="social-icon" href="#" title="Facebook">
+<i class="fab fa-facebook-f"></i>
+</a>
+<a class="social-icon" href="#" title="YouTube">
+<i class="fab fa-youtube"></i>
+</a>
+<a class="social-icon" href="#" title="Instagram">
+<i class="fab fa-instagram"></i>
+</a>
+<a class="social-icon" href="#" title="LinkedIn">
+<i class="fab fa-linkedin-in"></i>
+</a>
+</div>
+<div class="contact-info mt-4">
+                        <p><i class="fas fa-envelope me-2"></i> contact@jalanjalancarimakan.com</p>
+                        <p><i class="fas fa-phone me-2"></i> +60 12 345 6789</p>
+                        <p><i class="fas fa-map-marker-alt me-2"></i> Kuala Lumpur, Malaysia</p>
+                    </div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Jalan-Jalan Cari Makan. All rights reserved. Made with ❤️ for street food lovers.</p>
+</div>
+</div>
+</footer>
+
+<script>
+  // Cookie helpers
+  function setCookie(name, value, days) {
+    let expires = "";
+    if (days) {
+      const date = new Date();
+      date.setTime(date.getTime() + (days*24*60*60*1000));
+      expires = "; expires=" + date.toUTCString();
+    }
+    document.cookie = name + "=" + (value || "")  + expires + "; path=/";
+  }
+
+  function getCookie(name) {
+    const value = "; " + document.cookie;
+    const parts = value.split("; " + name + "=");
+    if (parts.length === 2) return parts.pop().split(";").shift();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const disclaimerModal = new bootstrap.Modal(document.getElementById('nonHalalDisclaimer'));
+    
+    if (!getCookie("nonHalalAccepted")) {
+      disclaimerModal.show();
+    }
+
+    document.getElementById("acceptNonHalal").addEventListener("click", () => {
+      setCookie("nonHalalAccepted", "true", 30);
+      disclaimerModal.hide();
+    });
+
+    document.getElementById("declineNonHalal").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+  });
+</script>
+
+
+<!-- Non-Halal Disclaimer Modal -->
+<div class="modal fade" id="nonHalalDisclaimer" tabindex="-1" aria-hidden="true"
+     data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content disclaimer-modal">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          🚫 Non-Halal Disclaimer
+        </h5>
+      </div>
+      <div class="modal-body">
+        <p>
+          This site displays stalls that may be <strong>Non-Halal</strong>.  
+          Please ensure you are comfortable viewing such content before continuing.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button id="acceptNonHalal" type="button" class="btn btn-success">
+          ✅ Yes, Continue
+        </button>
+        <button id="declineNonHalal" type="button" class="btn btn-danger">
+          ❌ No, Exit
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("scrollIndicator").addEventListener("click", function (e) {
+    e.preventDefault(); // prevent jump
+    document.getElementById("mapSection").scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+</script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<script src="js/maps_script.js"></script>
+<script src="js/timeline-drawer.js"></script>
+ <script async src="//www.instagram.com/embed.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const heroContent = document.querySelector(".hero-content");
+  const scrollIndicator = document.getElementById("scrollIndicator");
+
+  let lastScrollY = window.scrollY;
+
+  // Scroll event
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > lastScrollY && window.scrollY > 50) {
+      // Scrolling down -> hide
+      heroContent.classList.add("hero-hidden");
+    } else {
+      // Scrolling up -> show
+      heroContent.classList.remove("hero-hidden");
+    }
+    lastScrollY = window.scrollY;
+  });
+
+  // Click scroll indicator -> hide immediately
+  scrollIndicator.addEventListener("click", () => {
+    heroContent.classList.add("hero-hidden");
+    document.getElementById("mapSection").scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+});
+</script>
+
+        
+
+</body>
+</html>

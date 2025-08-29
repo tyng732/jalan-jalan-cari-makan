@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Featured Dishes - Jalan-Jalan Cari Makan</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Styling -->
+    <link href="css/featured.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Navigation bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <!-- Website Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/Logo Round 2.png" alt="Jalan-Jalan Cari Makan"
+                    style="height:50px; border-radius:50%; margin-right:10px;">
+                <span class="fw-bold">Jalan-Jalan Cari Makan</span>
+            </a>
+
+            <!-- Toggler and Navigation -->
+            <button class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav text-nowrap">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i>
+                            Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="featured.html"><i class="fas fa-fire"></i>
+                            Trending</a></li>
+                    <li class="nav-item"><a class="nav-link" href="foodlist.html"><i class="fas fa-list"></i> Food
+                            Lists</a></li>
+                    <li class="nav-item"><a class="nav-link" href="review.html"><i class="fas fa-star"></i> Reviews</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="maps.html"><i class="fas fa-map-marker-alt"></i> Food
+                            Maps</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle"></i> About
+                            Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="submit.html"><i class="fas fa-plus-circle"></i>
+                            Submit Recommendation</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero section  -->
+    <section class="hero-section d-flex flex-column justify-content-center align-items-center" id="heroContent">
+        <div class="hero-content text-center">
+            <h1 class="hero-title">Featured Street Foods</h1>
+            <p class="hero-subtitle">Explore trending dishes, watch food vlogs, and let us surprise you with authentic flavors</p>
+            <div class="d-flex gap-2 justify-content-center mt-3 flex-wrap">
+                <a href="#monthlyTop" class="btn btn-custom-primary">Monthly Top</a>
+                <a href="#youtubeSection" class="btn btn-custom-primary">Food Vlogs</a>
+                <a href="#randomPick" class="btn btn-custom-primary">Random Pick</a>
+            </div>
+            <div class="rotating-taglines" id="rotatingTaglines">
+                <p>"🌟 This Month’s Top Picks"</p>
+                <p>"📺 Watch the Foodie Buzz"</p>
+                <p>"🍴 Let Us Suggest You a Dish"</p>
+                <p>"🔥 Discover New Flavors"</p>
+            </div>
+        </div>
+        <div id="scrollIndicator" class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+    </section>
+
+    <!-- Monthly Trending Dishes -->
+    <section class="featured-section py-5 hero-pattern" id="monthlyTop">
+        <div class="container">
+            <h2 class="section-title text-center mb-5"><i class="fas fa-crown text-warning"></i> Monthly Trending Dishes</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="food-card">
+                        <img src="images/NasiLemak.webp" alt="Nasi Lemak">
+                        <div class="card-body">
+                            <h5 class="card-title">Nasi Lemak</h5>
+                            <p class="card-text">Malaysia’s national dish with coconut rice, sambal & sides.</p>
+                            <a href="details.html?id=nasi_lemak" class="btn btn-custom-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="food-card">
+                        <img src="images/CharKwayTeow.webp" alt="Char Kway Teow">
+                        <div class="card-body">
+                            <h5 class="card-title">Char Kway Teow</h5>
+                            <p class="card-text">Flat noodles stir-fried with prawns, cockles & bean sprouts.</p>
+                            <a href="details.html?id=char_kway_teow" class="btn btn-custom-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="food-card">
+                        <img src="images/Satay.avif " alt="Satay">
+                        <div class="card-body">
+                            <h5 class="card-title">Satay</h5>
+                            <p class="card-text">Grilled skewers served with peanut sauce.</p>
+                            <a href="details.html?id=satay" class="btn btn-custom-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTube Food Videos section -->
+    <section class="py-5" id="youtubeSection">
+        <div id="youtubeCarousel" class="carousel slide" data-bs-ride="carousel">
+            <h2 class="section-title text-center mb-4"><i class="fab fa-youtube text-danger"></i> Food Vlogs</h2>
+            <div class="carousel-inner" id="youtubeVideos">
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#youtubeCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#youtubeCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Random Pick section -->
+    <section class="py-5 hero-pattern" id="randomPick">
+        <div class="container text-center">
+            <h2 class="section-title mb-4"><i class="fas fa-random text-success"></i> Random Pick Your Deal</h2>
+            <p>Don't know what to try? Let us pick for you!</p>
+            <button id="suggestBtn" class="btn btn-custom-primary mb-4">Suggest Me a Dish 🍴</button>
+            <div id="suggestionResult" class="row justify-content-center"></div>
+            <p id="suggestStats" class="mt-3 text-muted small"></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="images/Logo Round 2.png" alt="Jalan-Jalan Cari Makan"
+                            style="height:50px; border-radius:50%; vertical-align:middle;">
+                        Jalan-Jalan Cari Makan
+                    </div>
+                    <p class="footer-description">
+                        Discovering culinary treasures from streets around the world, starting with the vibrant flavours
+                        of Malaysia. Join us on a journey through authentic tastes, cultural stories, and community
+                        connections.
+                    </p>
+                    <a href="privacy.html" target="_blank">Privacy Policy</a>
+                </div>
+                <div class="quick-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="featured.html"><i class="fas fa-fire"></i> Trending</a></li>
+                        <li><a href="foodlist.html"><i class="fas fa-list"></i> Food Lists</a></li>
+                        <li><a href="review.html"><i class="fas fa-star"></i> Reviews</a></li>
+                        <li><a href="maps.html"><i class="fas fa-map-marker-alt"></i> Food Maps</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> About us</a></li>
+                        <li><a href="submit.html"><i class="fas fa-plus-circle"></i> Submit Recommendation</a></li>
+                    </ul>
+                </div>
+                <div class="social-links">
+                    <h4>Connect With Us</h4>
+                    <div class="social-icons">
+                        <a class="social-icon" href="https://www.facebook.com/" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="social-icon" href="https://www.youtube.com/" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a class="social-icon" href="https://instagram.com/" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="social-icon" href="https://www.linkedin.com/" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                    <div class="contact-info mt-4">
+                        <p><i class="fas fa-envelope me-2"></i> contact@jalanjalancarimakan.com</p>
+                        <p><i class="fas fa-phone me-2"></i> +60 12 345 6789</p>
+                        <p><i class="fas fa-map-marker-alt me-2"></i> Kuala Lumpur, Malaysia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Jalan-Jalan Cari Makan. All rights reserved. Made with ❤️ for street food lovers.</p>
+            </div>
+        </div>
+        <!-- Share Dropdown button -->
+        <div class="share-dropdown" id="shareDropdown">
+            <button class="share-toggle" id="shareToggle">📢 Share</button>
+            <div class="share-content" id="shareContent">
+                <h3 style="color:#D2691E; margin-bottom:1rem;">Share this page</h3>
+                <div class="social-icons">
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/?text=Check%20out%20this%20Malaysian%20food%20site:%20https://your-website-link.com/index.html"
+                        target="_blank" class="social-icon" title="Share on WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+    
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/" target="_blank" class="social-icon" title="Share on Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+    
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/sharer/sharer.php?u=https://your-website-link.com/index.html"
+                        target="_blank" class="social-icon" title="Share on Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/featured.js"></script>
+</body>
+
+</html>

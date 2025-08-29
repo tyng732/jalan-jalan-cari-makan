@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reviews - Jalan-Jalan Cari Makan</title>
+<!-- Bootstrap CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Font Awesome for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Import Crimson Pro for headings and brand -->
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Import Inter for body and navigation text -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="css/review-style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/Logo Round 2.png" alt="Jalan-Jalan Cari Makan" 
+           style="height:50px; border-radius:50%; margin-right:10px;">
+      <span class="fw-bold">Jalan-Jalan Cari Makan</span>
+    </a>
+    <button class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav text-nowrap">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="featured.html"><i class="fas fa-fire"></i> Trending</a></li>
+        <li class="nav-item"><a class="nav-link" href="foodlist.html"><i class="fas fa-list"></i> Food Lists</a></li>
+        <li class="nav-item"><a class="nav-link active" href="review.html"><i class="fas fa-star"></i> Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="maps.html"><i class="fas fa-map-marker-alt"></i> Food Maps</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="submit.html"><i class="fas fa-plus-circle"></i> Submit Recommendation</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-content" id="heroContent">
+    <h1 class="hero-title">Share Your Experience</h1>
+    <p class="hero-subtitle">Tell us what you think about your favorite Malaysian street foods!</p>
+  </div>
+  <a class="scroll-indicator" id="scrollIndicator" aria-label="Scroll to reviews">
+    <i class="fas fa-chevron-down"></i>
+  </a>
+</section>
+
+<!-- Reviews Section -->
+<section id="reviewsSection" class="container mt-5">
+  <h2 class="text-center mb-4">Leave a Review</h2>
+  <form id="reviewForm" class="card p-4 shadow-sm bg-light rounded needs-validation" novalidate>
+    <div class="mb-3">
+      <label for="name" class="form-label">Name (optional)</label>
+      <input type="text" class="form-control" id="name" placeholder="Enter your name">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Rating <span class="text-danger">*</span></label>
+      <div id="rating" class="star-rating"></div>
+      <input type="hidden" id="ratingValue" required>
+      <div class="invalid-feedback">Please select a rating.</div>
+    </div>
+    <div class="mb-3">
+      <label for="comment" class="form-label">Comment <span class="text-danger">*</span></label>
+      <textarea class="form-control" id="comment" rows="3" required></textarea>
+      <div class="invalid-feedback">Please write a comment.</div>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Submit Review</button>
+  </form>
+
+  <!-- Stored Reviews -->
+  <div class="mt-5">
+    <h3 class="text-center mb-3">What Others Say</h3>
+    <div id="reviewsList" class="row g-3"></div>
+  </div>
+
+  <div class="text-center mt-4">
+    <button class="btn btn-outline-danger" onclick="localStorage.removeItem('reviews'); location.reload();">Clear All Data</button>
+  </div>
+</section>
+
+<!-- Food Joke Section -->
+<section class="container my-5 text-center">
+  <h2 class="mb-4">Need a Laugh? 🍔😂</h2>
+  <div id="foodJokeBox" 
+       class="alert alert-info p-4 rounded shadow-sm">
+    Loading a funny food joke...
+  </div>
+  <button id="newJokeBtn" 
+          class="btn btn-outline-primary mt-3">
+    Tell me another joke
+  </button>
+</section>
+
+
+<!-- Facebook Comments Plugin -->
+<section class="container my-5">
+  <div class="card shadow-sm p-4">
+    <h3 class="text-center mb-3">💬 Join the Conversation</h3>
+    <div class="fb-comments" 
+         data-href="https://your-website-url.com/review.html" 
+         data-width="100%" 
+         data-numposts="5"></div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+<div class="footer-content">
+<div class="footer-brand">
+<div class="footer-logo">
+  <img src="images/Logo Round 2.png" alt="Jalan-Jalan Cari Makan" style="height:50px; border-radius:50%; vertical-align:middle;">
+  Jalan-Jalan Cari Makan
+</div>
+<p class="footer-description">
+                        Discovering culinary treasures from streets around the world, starting with the vibrant flavours of Malaysia. Join us on a journey through authentic tastes, cultural stories, and community connections.
+                    </p>
+       <a href="privacy.html" target="_blank">Privacy Policy</a>
+</div>
+<div class="quick-links">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="index.html"><i class="fas fa-home"></i>   Home</a></li>
+<li><a href="featured.html"><i class="fas fa-fire"></i>   Trending</a></li>
+<li><a href="foodlist.html"><i class="fas fa-list">  </i>   Food Lists</a></li>
+<li><a href="review.html"><i class="fas fa-star"></i>   Reviews</a></li>
+<li><a href="maps.html"><i class="fas fa-map-marker-alt"></i>   Food Maps</a></li>
+<li><a href="about.html"><i class="fas fa-info-circle"></i>   About us</a></li>
+<li><a href="submit.html"><i class="fas fa-plus-circle"></i>   Submit Recommendation</a></li>
+</ul>
+</div>
+<div class="social-links">
+<h4>Connect With Us</h4>
+<div class="social-icons">
+<a class="social-icon" href="#" title="Facebook">
+<i class="fab fa-facebook-f"></i>
+</a>
+<a class="social-icon" href="#" title="YouTube">
+<i class="fab fa-youtube"></i>
+</a>
+<a class="social-icon" href="#" title="Instagram">
+<i class="fab fa-instagram"></i>
+</a>
+<a class="social-icon" href="#" title="LinkedIn">
+<i class="fab fa-linkedin-in"></i>
+</a>
+<div class="contact-info mt-4">
+                        <p><i class="fas fa-envelope me-2"></i> contact@jalanjalancarimakan.com</p>
+                        <p><i class="fas fa-phone me-2"></i> +60 12 345 6789</p>
+                        <p><i class="fas fa-map-marker-alt me-2"></i> Kuala Lumpur, Malaysia</p>
+                    </div>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Jalan-Jalan Cari Makan. All rights reserved. Made with ❤️ for street food lovers.</p>
+</div>
+</div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="js/review-script.js"></script>
+
+<!-- Facebook SDK -->
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" 
+  src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v15.0">
+</script>
+
+<!-- Visit Notification -->
+<div id="visitNotification" class="visit-counter">
+  <div id="lastVisitMessage"></div>
+  <div id="visitCounterText"></div>
+</div>
+</body>
+</html>

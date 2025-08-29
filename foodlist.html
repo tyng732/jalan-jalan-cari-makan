@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Food Lists - Jalan-Jalan Cari Makan</title>
+<!-- Bootstrap CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Font Awesome for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Import Crimson Pro for headings and brand -->
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Import Inter for body and navigation text -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="css/foodlist-style.css" rel="stylesheet"/></head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/Logo Round 2.png" alt="Jalan-Jalan Cari Makan" 
+           style="height:50px; border-radius:50%; margin-right:10px;">
+      <span class="fw-bold">Jalan-Jalan Cari Makan</span>
+    </a>
+
+    <!-- Toggler + Nav -->
+    <button class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav text-nowrap">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="featured.html"><i class="fas fa-fire"></i> Trending</a></li>
+        <li class="nav-item"><a class="nav-link active" href="foodlist.html"><i class="fas fa-list"></i> Food Lists</a></li>
+        <li class="nav-item"><a class="nav-link" href="review.html"><i class="fas fa-star"></i> Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="maps.html"><i class="fas fa-map-marker-alt"></i> Food Maps</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="submit.html"><i class="fas fa-plus-circle"></i>Submit Recommendation</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-content" id="heroContent">
+    <h1 class="hero-title">Malaysian Food Lists</h1>
+    <p class="hero-subtitle">Discover Authentic Street Food Treasures Across Malaysia</p>
+  </div>
+  <a class="scroll-indicator" id="scrollIndicator" aria-label="Scroll to content">
+    <i class="fas fa-chevron-down" style="color:white; font-size:2rem;"></i>
+  </a>
+</section>
+
+<!-- Search Section -->
+<section id="searchSection" class="search-section">
+  <h2 class="section-title">Search Your Food Adventure</h2>
+  <div class="search-bar">
+    <input type="text" id="foodSearch" placeholder="Search for food...">
+    <button id="searchBtn"><i class="fas fa-search"></i></button>
+  
+    <select id="spiceFilter">
+    <option value="all">All Spice Levels</option>
+    <option value="none">None</option>
+    <option value="mild">Mild</option>
+    <option value="medium">Medium</option>
+    <option value="hot">Hot</option>
+  </select>
+</div>
+</section>
+
+<!-- Dish of the Day (API) -->
+<section id="dishOfDay" class="container text-center mt-5">
+  <h2 class="section-title">🍛 Dish of the Day (From Malaysia)</h2>
+  <div id="dishContent" class="mt-3">
+    <p>Fetching a Malaysian dish...</p>
+  </div>
+
+  <!-- Button to change dish -->
+  <button id="changeDishBtn" class="btn btn-primary mt-2">Change Dish</button>
+
+  <!-- Dish change counter display -->
+  <p id="dishChangeCounter" class="mt-2"></p>
+</section>
+
+<!-- Food Grid Section -->
+<section class="food-grid-section">
+  <div class="container-fluid">
+    <h2 class="section-title">Popular Malaysian Foods</h2>
+    <div class="food-grid" id="foodGrid">
+      <!-- 10 Food cards will be dynamically inserted here by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Social Engagement Section -->
+<section class="container text-center mt-5">
+  <h2 class="section-title">🍴 Love Malaysian Food? Share & Connect!</h2>
+  <p>Spread the love for Malaysian street food with your friends, and follow us for more updates!</p>
+
+  <!-- Share Buttons -->
+  <div class="d-flex justify-content-center gap-2 my-3">
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https://yourwebsite.com/foodlist.html" 
+       target="_blank" class="btn btn-primary btn-sm">
+       <i class="fab fa-facebook-f"></i> Share
+    </a>
+    <a href="https://twitter.com/intent/tweet?url=https://yourwebsite.com/foodlist.html&text=Check+out+Malaysian+food!" 
+       target="_blank" class="btn btn-info btn-sm">
+       <i class="fab fa-twitter"></i> Tweet
+    </a>
+    <a href="https://wa.me/?text=Check+out+Malaysian+food! https://yourwebsite.com/foodlist.html" 
+       target="_blank" class="btn btn-success btn-sm">
+       <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+  </div>
+
+  <!-- Follow Us -->
+  <div class="follow-us-box">
+    <h4>Follow Us for More Food Discoveries</h4>
+
+    <!-- YouTube Subscribe -->
+    <div class="my-2">
+      <div class="g-ytsubscribe" 
+           data-channelid="UC_x5XG1OV2P6uZZ5FSM9Ttw" 
+           data-layout="full" 
+           data-theme="dark" 
+           data-count="default">
+      </div>
+    </div>
+
+    <!-- Facebook Page Like -->
+    <div class="fb-like" 
+         data-href="https://www.facebook.com/facebook" 
+         data-width="" 
+         data-layout="button_count" 
+         data-action="like" 
+         data-size="large" 
+         data-share="true">
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+<div class="footer-content">
+<div class="footer-brand">
+<div class="footer-logo">
+  <img src="images/Logo Round 2.png" alt="Jalan-Jalan Cari Makan" style="height:50px; border-radius:50%; vertical-align:middle;">
+  Jalan-Jalan Cari Makan
+</div>
+<p class="footer-description">
+                        Discovering culinary treasures from streets around the world, starting with the vibrant flavours of Malaysia. Join us on a journey through authentic tastes, cultural stories, and community connections.
+                    </p>
+       <a href="privacy.html" target="_blank">Privacy Policy</a>
+</div>
+<div class="quick-links">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="index.html"><i class="fas fa-home"></i>   Home</a></li>
+<li><a href="featured.html"><i class="fas fa-fire"></i>   Trending</a></li>
+<li><a href="foodlist.html"><i class="fas fa-list">  </i>   Food Lists</a></li>
+<li><a href="review.html"><i class="fas fa-star"></i>   Reviews</a></li>
+<li><a href="maps.html"><i class="fas fa-map-marker-alt"></i>   Food Maps</a></li>
+<li><a href="about.html"><i class="fas fa-info-circle"></i>   About us</a></li>
+<li><a href="submit.html"><i class="fas fa-plus-circle"></i>   Submit Recommendation</a></li>
+</ul>
+</div>
+<div class="social-links">
+<h4>Connect With Us</h4>
+<div class="social-icons">
+<a class="social-icon" href="#" title="Facebook">
+<i class="fab fa-facebook-f"></i>
+</a>
+<a class="social-icon" href="#" title="YouTube">
+<i class="fab fa-youtube"></i>
+</a>
+<a class="social-icon" href="#" title="Instagram">
+<i class="fab fa-instagram"></i>
+</a>
+<a class="social-icon" href="#" title="LinkedIn">
+<i class="fab fa-linkedin-in"></i>
+</a>
+<div class="contact-info mt-4">
+                        <p><i class="fas fa-envelope me-2"></i> contact@jalanjalancarimakan.com</p>
+                        <p><i class="fas fa-phone me-2"></i> +60 12 345 6789</p>
+                        <p><i class="fas fa-map-marker-alt me-2"></i> Kuala Lumpur, Malaysia</p>
+                    </div>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Jalan-Jalan Cari Makan. All rights reserved. Made with ❤️ for street food lovers.</p>
+</div>
+</div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://apis.google.com/js/platform.js"></script>
+<script src="js/foodlist-script.js"></script>
+
+<!-- Combined Notification -->
+<div id="visitNotification" class="visit-counter">
+  <div id="lastVisitMessage"></div>
+  <div id="visitCounterText"></div>
+</div>
+
+<script>
+$(function () {
+  // Step 1: Get all Malaysian meals
+  $.getJSON("https://www.themealdb.com/api/json/v1/1/filter.php?a=Malaysian", function (data) {
+    if (data.meals) {
+      // Step 2: Pick a random meal from Malaysian list
+      const randomMeal = data.meals[Math.floor(Math.random() * data.meals.length)];
+
+      // Step 3: Fetch full details by ID
+      $.getJSON("https://www.themealdb.com/api/json/v1/1/lookup.php?i=" + randomMeal.idMeal, function (details) {
+        if (details.meals) {
+          const meal = details.meals[0];
+          $("#dishContent").html(`
+            <h4>${meal.strMeal}</h4>
+            <p><em>${meal.strCategory} • ${meal.strArea}</em></p>
+            <img src="${meal.strMealThumb}" alt="${meal.strMeal}" 
+                 style="max-width:250px; border-radius:15px; margin:10px 0;">
+            <br>
+            <a href="${meal.strYoutube}" target="_blank" 
+               class="btn btn-outline-success btn-sm">🎥 Watch Recipe</a>
+          `);
+        }
+      });
+    } else {
+      $("#dishContent").text("No Malaysian dishes found.");
+    }
+  }).fail(function () {
+    $("#dishContent").text("Failed to fetch Malaysian dish. Please try again later.");
+  });
+});
+</script>
+
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" 
+src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v16.0">
+</script>
+
+</body>
+</html>

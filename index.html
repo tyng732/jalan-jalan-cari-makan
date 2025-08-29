@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Home - Jalan-Jalan Cari Makan</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Styling -->
+    <link href="css/index.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Navigation bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <!-- Website Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/Logo Round 2.png" alt="Jalan-Jalan Cari Makan"
+                    style="height:50px; border-radius:50%; margin-right:10px;">
+                <span class="fw-bold">Jalan-Jalan Cari Makan</span>
+            </a>
+
+            <!-- Toggler and Navigation -->
+            <button class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav text-nowrap">
+                    <li class="nav-item"><a class="nav-link active" href="index.html"><i class="fas fa-home"></i>
+                            Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="featured.html"><i class="fas fa-fire"></i>
+                            Trending</a></li>
+                    <li class="nav-item"><a class="nav-link" href="foodlist.html"><i class="fas fa-list"></i> Food
+                            Lists</a></li>
+                    <li class="nav-item"><a class="nav-link" href="review.html"><i class="fas fa-star"></i> Reviews</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="maps.html"><i class="fas fa-map-marker-alt"></i> Food
+                            Maps</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle"></i> About
+                            Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="submit.html"><i class="fas fa-plus-circle"></i>
+                            Submit Recommendation</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content" id="heroContent">
+            <h1 class="hero-title">Discover Malaysian Street Food</h1>
+            <p class="hero-subtitle">Explore authentic flavors and culinary treasures from the vibrant streets of
+                Malaysia</p>
+            <div class="rotating-taglines" id="rotatingTaglines">
+                <p>"Taste the streets of Malaysia"</p>
+                <p>"Where culture meets cuisine"</p>
+                <p>"Every bite tells a story"</p>
+                <p>"Discover hidden food gems"</p>
+            </div>
+        </div>
+        <a class="scroll-indicator" id="scrollIndicator" aria-label="Scroll to content">
+            <i class="fas fa-chevron-down" style="color:white; font-size:2rem;"></i>
+        </a>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="welcome-section py-5 hero-pattern" id="welcomeSection">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title mb-4">Welcome to Malaysian Street Food Paradise</h2>
+                    <p class="lead">Malaysia's street food is a vibrant tapestry of flavors, reflecting the country's
+                        diverse cultural heritage. From sizzling woks to aromatic grills, our streets come alive with
+                        culinary masterpieces that tell stories of tradition, innovation, and community.</p>
+                    <p>Our mission is to bring these authentic tastes to you, connecting food lovers with the rich
+                        culinary heritage of Malaysia. Whether you're craving spicy laksa, flavorful satay, or sweet
+                        cendol, we guide you to the best street food experiences.</p>
+                    <a href="about.html" class="btn btn-custom-primary mt-3">Learn More About Us</a>
+                </div>
+                <div class="col-lg-6">
+                    <div id="foodCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#foodCarousel" data-bs-slide-to="0"
+                                class="active"></button>
+                            <button type="button" data-bs-target="#foodCarousel" data-bs-slide-to="1"></button>
+                            <button type="button" data-bs-target="#foodCarousel" data-bs-slide-to="2"></button>
+                            <button type="button" data-bs-target="#foodCarousel" data-bs-slide-to="3"></button>
+                        </div>
+                        <div class="carousel-inner rounded shadow">
+                            <div class="carousel-item active">
+                                <img src="images/authentic.jpg" class="d-block w-100" alt="Malaysian Street Food"
+                                    style="height: 400px; object-fit: cover;">
+                                <div class="carousel-caption d-none d-md-block">
+                                    <h5>Authentic Malaysian Flavors</h5>
+                                    <p>Experience the true taste of Malaysia's diverse culinary heritage</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/cookingCKT.jpg" class="d-block w-100" alt="Char Kway Teow"
+                                    style="height: 400px; object-fit: cover;">
+                                <div class="carousel-caption d-none d-md-block">
+                                    <h5>Char Kway Teow</h5>
+                                    <p>Stir-fried rice noodles with shrimp, sausage, and beansprouts</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/satay2.webp" class="d-block w-100" alt="Satay"
+                                    style="height: 400px; object-fit: cover;">
+                                <div class="carousel-caption d-none d-md-block">
+                                    <h5>Satay</h5>
+                                    <p>Skewered and grilled meat served with peanut sauce</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/nasilemak2.jpg" class="d-block w-100" alt="Nasi Lemak"
+                                    style="height: 400px; object-fit: cover;">
+                                <div class="carousel-caption d-none d-md-block">
+                                    <h5>Nasi Lemak</h5>
+                                    <p>Malaysia's national dish - fragrant rice with sambal, anchovies, and peanuts</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#foodCarousel"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#foodCarousel"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Section  -->
+    <section class="quick-access-section">
+        <div class="container">
+            <h2>Start Your Culinary Journey</h2>
+            <p class="lead">Discover authentic Malaysian street food experiences with our comprehensive guides and
+                interactive features</p>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="access-card">
+                        <div class="card-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h4>Explore All Foods</h4>
+                        <p>Discover our complete collection of authentic Malaysian street food with detailed descriptions,
+                            origins, and where to find them</p>
+                        <a href="foodlist.html" class="btn btn-modern">
+                            <span>Explore Now</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="access-card">
+                        <div class="card-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h4>Trending Dishes</h4>
+                        <p>Check out this week's most popular dishes and seasonal specialties that food lovers can't stop
+                            talking about</p>
+                        <a href="featured.html" class="btn btn-modern">
+                            <span>See Featured</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="access-card">
+                        <div class="card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Find Nearby Vendors</h4>
+                        <p>Locate the best street food vendors near you with our interactive map and get directions to
+                            hidden gems</p>
+                        <a href="maps.html" class="btn btn-modern">
+                            <span>View Map</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   
+
+    <!--Currency converter section-->
+    <section class="currency-converter-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="currency-card">
+                        <h3 class="currency-title">
+                            <i class="fas fa-exchange-alt"></i>
+                            Malaysian Street Food Prices
+                        </h3>
+                        <div class="mb-4 text-center">
+                            <label for="currencySelect" class="form-label">
+                                <i class="fas fa-globe-americas"></i>
+                                Convert prices to your currency:
+                            </label>
+                            <select id="currencySelect" class="form-select currency-selector mx-auto"
+                                style="max-width: 250px;">
+                                <option value="USD">🇺🇸 US Dollar (USD)</option>
+                                <option value="EUR">🇪🇺 Euro (EUR)</option>
+                                <option value="GBP">🇬🇧 British Pound (GBP)</option>
+                                <option value="JPY">🇯🇵 Japanese Yen (JPY)</option>
+                                <option value="AUD">🇦🇺 Australian Dollar (AUD)</option>
+                                <option value="CAD">🇨🇦 Canadian Dollar (CAD)</option>
+                                <option value="SGD">🇸🇬 Singapore Dollar (SGD)</option>
+                                <option value="CNY">🇨🇳 Chinese Yuan (CNY)</option>
+                                <option value="THB">🇹🇭 Thai Baht (THB)</option>
+                                <option value="IDR">🇮🇩 Indonesian Rupiah (IDR)</option>
+                                <option value="KRW">🇰🇷 South Korean Won (KRW)</option>
+                                <option value="INR">🇮🇳 Indian Rupee (INR)</option>
+                            </select>
+                        </div>
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin fa-2x"></i>
+                            <p>Loading exchange rates...</p>
+                        </div>
+                        <div class="error-message">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Unable to load exchange rates.</strong> Please try again later.
+                        </div>
+                        <div id="foodPrices">
+                            <div class="food-item">
+                                <div class="food-name">
+                                    <span class="food-icon">🍜</span>
+                                    Char Kway Teow
+                                </div>
+                                <div class="price-display">
+                                    <span class="original-price">MYR 6.50 - 12.00</span>
+                                    <span class="converted-price" data-myr-low="6.50" data-myr-high="12.00">
+                                        $1.50 - $2.75
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="food-item">
+                                <div class="food-name">
+                                    <span class="food-icon">🍛</span>
+                                    Nasi Lemak
+                                </div>
+                                <div class="price-display">
+                                    <span class="original-price">MYR 3.00 - 8.00</span>
+                                    <span class="converted-price" data-myr-low="3.00" data-myr-high="8.00">
+                                        $0.70 - $1.85
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="food-item">
+                                <div class="food-name">
+                                    <span class="food-icon">🍢</span>
+                                    Satay (10 sticks)
+                                </div>
+                                <div class="price-display">
+                                    <span class="original-price">MYR 8.00 - 15.00</span>
+                                    <span class="converted-price" data-myr-low="8.00" data-myr-high="15.00">
+                                        $1.85 - $3.45
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="food-item">
+                                <div class="food-name">
+                                    <span class="food-icon">🍲</span>
+                                    Laksa
+                                </div>
+                                <div class="price-display">
+                                    <span class="original-price">MYR 5.00 - 10.00</span>
+                                    <span class="converted-price" data-myr-low="5.00" data-myr-high="10.00">
+                                        $1.15 - $2.30
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="food-item">
+                                <div class="food-name">
+                                    <span class="food-icon">🧊</span>
+                                    Cendol
+                                </div>
+                                <div class="price-display">
+                                    <span class="original-price">MYR 2.50 - 5.00</span>
+                                    <span class="converted-price" data-myr-low="2.50" data-myr-high="5.00">
+                                        $0.58 - $1.15
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="food-item">
+                                <div class="food-name">
+                                    <span class="food-icon">🥟</span>
+                                    Dim Sum (3 pieces)
+                                </div>
+                                <div class="price-display">
+                                    <span class="original-price">MYR 4.00 - 7.00</span>
+                                    <span class="converted-price" data-myr-low="4.00" data-myr-high="7.00">
+                                        $0.92 - $1.61
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tourist-tip">
+                            <h6><i class="fas fa-info-circle"></i> Tourist Tip</h6>
+                            <p>Prices shown are typical ranges for street food and local restaurants. Prices may vary by
+                                location, with tourist areas generally being higher. Cash is preferred at most street food
+                                stalls.</p>
+                        </div>
+                        <div class="last-updated">
+                            <i class="fas fa-clock"></i>
+                            <span id="lastUpdated">Exchange rates updated: Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats Section -->
+    <section class="stats-section hero-pattern">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4 stat-item">
+                    <div class="stat-number" id="foodCount">50+</div>
+                    <div class="stat-label">Authentic Dishes</div>
+                </div>
+                <div class="col-md-4 stat-item">
+                    <div class="stat-number" id="vendorCount">100+</div>
+                    <div class="stat-label">Local Vendors</div>
+                </div>
+                <div class="col-md-4 stat-item">
+                    <div class="stat-number" id="regionCount">15+</div>
+                    <div class="stat-label">Malaysian Regions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="images/Logo Round 2.png" alt="Jalan-Jalan Cari Makan"
+                            style="height:50px; border-radius:50%; vertical-align:middle;">
+                        Jalan-Jalan Cari Makan
+                    </div>
+                    <p class="footer-description">
+                        Discovering culinary treasures from streets around the world, starting with the vibrant flavours
+                        of Malaysia. Join us on a journey through authentic tastes, cultural stories, and community
+                        connections.
+                    </p>
+                    <a href="privacy.html" target="_blank">Privacy Policy</a>
+                </div>
+                <div class="quick-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="featured.html"><i class="fas fa-fire"></i> Trending</a></li>
+                        <li><a href="foodlist.html"><i class="fas fa-list"></i> Food Lists</a></li>
+                        <li><a href="review.html"><i class="fas fa-star"></i> Reviews</a></li>
+                        <li><a href="maps.html"><i class="fas fa-map-marker-alt"></i> Food Maps</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> About us</a></li>
+                        <li><a href="submit.html"><i class="fas fa-plus-circle"></i> Submit Recommendation</a></li>
+                    </ul>
+                </div>
+                <div class="social-links">
+                    <h4>Connect With Us</h4>
+                    <div class="social-icons">
+                        <a class="social-icon" href="https://www.facebook.com/" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="social-icon" href="https://www.youtube.com/" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a class="social-icon" href="https://instagram.com/" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a class="social-icon" href="https://www.linkedin.com/" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                    <div class="contact-info mt-4">
+                        <p><i class="fas fa-envelope me-2"></i> contact@jalanjalancarimakan.com</p>
+                        <p><i class="fas fa-phone me-2"></i> +60 12 345 6789</p>
+                        <p><i class="fas fa-map-marker-alt me-2"></i> Kuala Lumpur, Malaysia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Jalan-Jalan Cari Makan. All rights reserved. Made with ❤️ for street food lovers.</p>
+            </div>
+        </div>
+        <!-- Share Dropdown button -->
+        <div class="share-dropdown" id="shareDropdown">
+            <button class="share-toggle" id="shareToggle">📢 Share</button>
+            <div class="share-content" id="shareContent">
+                <h3 style="color:#D2691E; margin-bottom:1rem;">Share this page</h3>
+                <div class="social-icons">
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/?text=Check%20out%20this%20Malaysian%20food%20site:%20https://your-website-link.com/index.html"
+                        target="_blank" class="social-icon" title="Share on WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/" target="_blank" class="social-icon" title="Share on Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/sharer/sharer.php?u=https://your-website-link.com/index.html"
+                        target="_blank" class="social-icon" title="Share on Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-banner" class="cookie-banner">
+        <p>
+            🍪 Just like Malaysian street food, our site uses cookies to make your experience more flavorful.
+            <a href="privacy.html" target="_blank">Learn more</a>
+        </p>
+        <div class="cookie-buttons">
+            <button id="accept-cookies" class="btn-cookie">Accept</button>
+            <button id="decline-cookies" class="btn-cookie btn-decline">Decline</button>
+        </div>
+    </div>
+
+    <!-- Newsletter Popup -->
+    <div id="newsletterPopup" class="newsletter-popup">
+        <div class="newsletter-content">
+            <h3>🍜Join Our Foodie Community!</h3>
+            <p>Get the latest updates on Malaysian street food, new dishes, and hidden gems.</p>
+            <form id="newsletterForm">
+                <input type="text" id="newsletterName" placeholder="Your Name" required>
+                <input type="email" id="newsletterEmail" placeholder="Your Email" required>
+                <button type="submit">Subscribe</button>
+                <button type="button" id="closePopup" class="close-btn2">No, thanks / I've subscribed</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>
